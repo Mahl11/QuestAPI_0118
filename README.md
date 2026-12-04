@@ -6,6 +6,11 @@
 
 ## Preview Tampilan
 
+### Read (Home) & Create (Tambah Siswa) & Detail
+<img width="300" alt="Home Read Data Siswa" src="screenshots/01_home.png" />
+<img width="300" alt="Create Tambah Siswa" src="screenshots/02_entry.png" />
+<img width="300" alt="Detail Siswa" src="screenshots/03_detail.png" />
+
 ---
 
 # Activity 9 - Local Rest API (Tugas)
