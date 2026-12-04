@@ -11,6 +11,12 @@
 <img width="300" alt="Create Tambah Siswa" src="screenshots/02_entry.png" />
 <img width="300" alt="Detail Siswa" src="screenshots/03_detail.png" />
 
+### Update (Edit Siswa) & Delete (Hapus Data)
+<img width="300" alt="Update Edit Siswa" src="screenshots/04_edit.png" />
+<img width="300" alt="Home Setelah Update" src="screenshots/05_home_updated.png" />
+<img width="300" alt="Dialog Konfirmasi Hapus" src="screenshots/06_delete_dialog.png" />
+<img width="300" alt="Home Setelah Hapus" src="screenshots/07_home_deleted.png" />
+
 ---
 
 # Activity 9 - Local Rest API (Tugas)
