@@ -1,47 +1,47 @@
 package com.example.mydatasiswa.view
 
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.mydatasiswa.uicontroller.route.DestinasiEdit
+import com.example.mydatasiswa.viewmodel.EditViewModel
+import com.example.mydatasiswa.viewmodel.PenyediaViewModel
+import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun EditSiswaScreen(
     navigateBack: () -> Unit,
-    modifier: Modifier = Modifier
+    onNavigateUp: () -> Unit,
+    modifier: Modifier = Modifier,
+    viewModel: EditViewModel = viewModel(factory = PenyediaViewModel.Factory)
 ) {
     Scaffold(
-        modifier = modifier,
         topBar = {
             SiswaTopAppBar(
                 title = stringResource(DestinasiEdit.titleRes),
                 canNavigateBack = true,
-                navigateUp = navigateBack
+                navigateUp = onNavigateUp
             )
-        }
+        },
+        modifier = modifier
     ) { innerPadding ->
-        EditSiswaBody(
-            modifier = Modifier
-                .padding(innerPadding)
-                .fillMaxSize()
+        val coroutineScope = rememberCoroutineScope()
+        EntrySiswaBody(
+            uiStateSiswa = viewModel.uiStateSiswa,
+            onSiswaValueChange = viewModel::updateUiState,
+            onSaveClick = {
+                coroutineScope.launch {
+                    viewModel.editSatuSiswa()
+                    navigateBack()
+                }
+            },
+            modifier = Modifier.padding(innerPadding)
         )
-    }
-}
-
-@Composable
-fun EditSiswaBody(modifier: Modifier = Modifier) {
-    Box(
-        modifier = modifier,
-        contentAlignment = Alignment.Center
-    ) {
-        Text(text = stringResource(DestinasiEdit.titleRes))
     }
 }
